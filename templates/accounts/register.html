@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load erisses_tags %}
+
+{% block title %}Kayıt ol — ErişSes{% endblock %}
+
+{% block content %}
+<div class="sheet sheet-narrow">
+  <h1>Kayıt ol</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% form_field form.username %}
+    {% form_field form.email %}
+    {% form_field form.password1 %}
+    {% form_field form.password2 %}
+    <button type="submit" class="btn btn-primary">Kayıt ol</button>
+  </form>
+  <p>Hesabınız var mı? <a href="{% url 'login' %}">Giriş yapın</a>.</p>
+</div>
+{% endblock %}

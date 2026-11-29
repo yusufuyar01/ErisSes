@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Panel — ErişSes{% endblock %}
+
+{% block content %}
+  <header class="page-head">
+    <div>
+      <h1>Hoş geldiniz, {{ user.username }}</h1>
+      <p>Toplam belge sayısı: <strong>{{ document_count }}</strong></p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'document_upload' %}">Yeni belge yükle</a>
+  </header>
+
+  <div class="dashboard-grid">
+    <section class="panel">
+      <h2>Son yüklenen belgeler</h2>
+      {% if recent_documents %}
+        <ul class="doc-list">
+          {% for document in recent_documents %}
+            <li>
+              <a href="{% url 'reader' document.pk %}">{{ document.title }}</a>
+              {% include "components/status_badge.html" %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Henüz belge yüklemediniz.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Son okunan belgeler</h2>
+      {% if recently_read %}
+        <ul class="doc-list">
+          {% for document in recently_read %}
+            <li><a href="{% url 'reader' document.pk %}">{{ document.title }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Henüz okunan belge yok.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel section-block">
+    <h2>Hızlı erişim</h2>
+    <ul class="quick-links">
+      <li><a href="{% url 'document_list' %}">Belgelerim</a></li>
+      <li><a href="{% url 'document_upload' %}">Belge yükle</a></li>
+      <li><a href="{% url 'accessibility_settings' %}">Erişilebilirlik ayarları</a></li>
+      <li><a href="{% url 'profile' %}">Profil</a></li>
+    </ul>
+  </section>
+{% endblock %}

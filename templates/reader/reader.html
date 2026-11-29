@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static erisses_tags %}
+
+{% block title %}{{ document.title }} — ErişSes{% endblock %}
+
+{% block content %}
+  <article class="reader" data-speech-root data-lang="{{ speech_language }}" data-rate="{{ reading_speed }}">
+    <h1>{{ document.title }}</h1>
+    <p>{% include "components/status_badge.html" %} <span>{{ document.get_language_display }}</span></p>
+    {% if result and result.processing_summary %}
+      <p>{{ result.processing_summary }}</p>
+    {% endif %}
+    {% if result and result.error_message %}
+      <p class="error" role="alert">{{ result.error_message }}</p>
+    {% endif %}
+    {% if document.status == "failed" %}
+      <form method="post" action="{% url 'document_retry' document.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary">Yeniden dene</button>
+      </form>
+    {% endif %}
+
+    <div id="reader-status" role="status"></div>
+    <div class="speech-toolbar" role="group" aria-label="Sesli okuma">
+      <button type="button" data-speech="start">Başlat</button>
+      <button type="button" data-speech="pause">Duraklat</button>
+      <button type="button" data-speech="resume">Devam</button>
+      <button type="button" data-speech="stop">Durdur</button>
+      <button type="button" data-speech="prev">Önceki paragraf</button>
+      <button type="button" data-speech="next">Sonraki paragraf</button>
+      <label for="speech-rate">Okuma hızı
+        <select id="speech-rate" data-speech="rate">
+          <option value="0.8" {% if reading_speed == "0.8" %}selected{% endif %}>0.8</option>
+          <option value="1.0" {% if reading_speed == "1.0" %}selected{% endif %}>1.0</option>
+          <option value="1.2" {% if reading_speed == "1.2" %}selected{% endif %}>1.2</option>
+          <option value="1.5" {% if reading_speed == "1.5" %}selected{% endif %}>1.5</option>
+        </select>
+      </label>
+      <label for="speech-voice">Ses
+        <select id="speech-voice" data-speech="voice">
+          <option value="">Varsayılan ses</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="reader-text" data-speech-text>
+      {% if pages %}
+        {% for page in pages %}
+          <section>
+            <h2>Sayfa {{ page.number }}</h2>
+            {% for block in page.blocks %}
+              {% if block.type == "heading" %}
+                <h3 id="block-{{ block.index }}" class="reader-block" data-block tabindex="-1">{{ block.text }}</h3>
+              {% else %}
+                <p id="block-{{ block.index }}" class="reader-block" data-block tabindex="-1">{{ block.text }}</p>
+              {% endif %}
+            {% endfor %}
+          </section>
+        {% endfor %}
+      {% else %}
+        <p>Henüz okunacak metin yok. Aşağıdan metni kendiniz yazabilirsiniz.</p>
+      {% endif %}
+    </div>
+
+    <section class="reader-edit">
+      <h2>Metni düzelt</h2>
+      <p>Başlık ve sayfa bilgisi korunur. Bir alanı boş bırakırsanız o blok silinir.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include "components/form_errors.html" %}
+        {% if not blocks %}
+          {% form_field form.full_text %}
+        {% else %}
+          {{ form.block_count }}
+          {% for page in pages %}
+            <fieldset>
+              <legend>Sayfa {{ page.number }}</legend>
+              {% for block in page.blocks %}
+                {% form_field block.field %}
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+        {% endif %}
+        <button type="submit" class="btn btn-primary">Metni kaydet</button>
+      </form>
+    </section>
+  </article>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/speech.js' %}"></script>
+{% endblock %}

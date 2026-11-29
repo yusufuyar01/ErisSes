@@ -1,0 +1,21 @@
+<div class="field">
+  {% if field.field.widget.input_type == "radio" %}
+    <fieldset>
+      <legend>{{ field.label }}{% if field.field.required %} <span class="required">(zorunlu)</span>{% endif %}</legend>
+      {{ field }}
+      {% if field.help_text %}<p id="{{ field.id_for_label }}-help" class="help">{{ field.help_text }}</p>{% endif %}
+      {% if field.errors %}<p id="{{ field.id_for_label }}-error" class="error">{{ field.errors|striptags }}</p>{% endif %}
+    </fieldset>
+  {% elif field.field.widget.input_type == "checkbox" %}
+    <div class="check-row">
+      {{ field }}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    </div>
+    {% if field.errors %}<p id="{{ field.id_for_label }}-error" class="error">{{ field.errors|striptags }}</p>{% endif %}
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required">(zorunlu)</span>{% endif %}</label>
+    {{ field }}
+    {% if field.help_text %}<p id="{{ field.id_for_label }}-help" class="help">{{ field.help_text }}</p>{% endif %}
+    {% if field.errors %}<p id="{{ field.id_for_label }}-error" class="error">{{ field.errors|striptags }}</p>{% endif %}
+  {% endif %}
+</div>

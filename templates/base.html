@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="{{ theme|default:'light' }}" data-contrast="{{ contrast|default:'normal' }}" data-font-size="{{ font_size|default:'md' }}" data-line-spacing="{{ line_spacing|default:'1.5' }}" data-letter-spacing="{{ letter_spacing|default:'normal' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ErişSes{% endblock %}</title>
+  <link rel="icon" href="{% static 'images/logo.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="{% url 'home' %}">
+        <img src="{% static 'images/logo.svg' %}" alt="" width="40" height="40">
+        <span>ErişSes</span>
+      </a>
+      <nav aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Ana sayfa</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Panel</a></li>
+            <li><a href="{% url 'document_list' %}" {% if request.resolver_match.url_name == 'document_list' %}aria-current="page"{% endif %}>Belgelerim</a></li>
+            <li><a href="{% url 'document_upload' %}" {% if request.resolver_match.url_name == 'document_upload' %}aria-current="page"{% endif %}>Belge yükle</a></li>
+            <li><a href="{% url 'accessibility_settings' %}" {% if request.resolver_match.url_name == 'accessibility_settings' %}aria-current="page"{% endif %}>Ayarlar</a></li>
+            <li><a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>Profil</a></li>
+            <li>
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">Çıkış</button>
+              </form>
+            </li>
+          {% else %}
+            <li><a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>Giriş yap</a></li>
+            <li><a href="{% url 'register' %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>Kayıt ol</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  {% include "components/messages.html" %}
+  <main id="icerik" class="container page">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <p>ErişSes. Her belge, herkes için erişilebilir.</p>
+    </div>
+  </footer>
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

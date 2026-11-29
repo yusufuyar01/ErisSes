@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load erisses_tags %}
+
+{% block title %}Erişilebilirlik ayarları — ErişSes{% endblock %}
+
+{% block content %}
+<div class="sheet">
+  <h1>Erişilebilirlik ayarları</h1>
+  <p>Kaydettiğiniz tercihler bir sonraki girişinizde de uygulanır.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% form_field form.font_size %}
+    {% form_field form.line_spacing %}
+    {% form_field form.letter_spacing %}
+    {% form_field form.high_contrast %}
+    {% form_field form.dark_mode %}
+    {% form_field form.reading_speed %}
+    {% form_field form.preferred_language %}
+    <button type="submit" class="btn btn-primary">Ayarları kaydet</button>
+  </form>
+</div>
+{% endblock %}

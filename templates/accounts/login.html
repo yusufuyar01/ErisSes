@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load erisses_tags %}
+
+{% block title %}Giriş yap — ErişSes{% endblock %}
+
+{% block content %}
+<div class="sheet sheet-narrow">
+  <h1>Giriş yap</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% form_field form.username %}
+    {% form_field form.password %}
+    <button type="submit" class="btn btn-primary">Giriş yap</button>
+  </form>
+  <p><a href="{% url 'password_reset' %}">Şifremi unuttum</a></p>
+  <p>Hesabınız yok mu? <a href="{% url 'register' %}">Kayıt olun</a>.</p>
+</div>
+{% endblock %}

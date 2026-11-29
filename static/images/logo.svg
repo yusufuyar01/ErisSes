@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ErişSes">
+  <rect width="64" height="64" rx="16" fill="#12356e"/>
+  <path fill="#fffdf8" d="M14 20h15.5c1.6 3.2 1.6 20.8 0 24H14V20zm20.5 0H50v24H34.5c-1.6-3.2-1.6-20.8 0-24z"/>
+  <path fill="none" stroke="#12356e" stroke-width="1.6" d="M29.5 22v20"/>
+  <path fill="none" stroke="#fffdf8" stroke-width="2.4" stroke-linecap="round" d="M50 26c3.2 2.2 3.2 9.8 0 12M54 23c4.6 3.4 4.6 14.6 0 18"/>
+</svg>

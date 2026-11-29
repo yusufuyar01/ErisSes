@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Belgelerim — ErişSes{% endblock %}
+
+{% block content %}
+  <header class="page-head">
+    <h1>Belgelerim</h1>
+    <a class="btn btn-primary" href="{% url 'document_upload' %}">Yeni belge yükle</a>
+  </header>
+  {% if documents %}
+    <div class="table-wrap">
+      <table>
+        <caption>Yüklediğiniz belgeler</caption>
+        <thead>
+          <tr>
+            <th scope="col">Belge adı</th>
+            <th scope="col">Tür</th>
+            <th scope="col">Yüklenme tarihi</th>
+            <th scope="col">Durum</th>
+            <th scope="col">İşlem</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for document in documents %}
+            <tr>
+              <th scope="row">{{ document.title }}</th>
+              <td>{{ document.get_file_type_display }}</td>
+              <td>{{ document.created_at|date:"d.m.Y H:i" }}</td>
+              <td>{% include "components/status_badge.html" %}</td>
+              <td class="row-actions">
+                <a href="{% url 'reader' document.pk %}">Belgeyi aç</a>
+                <a href="{% url 'document_delete' document.pk %}">Belgeyi sil</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Henüz belgeniz yok.</p>
+  {% endif %}
+{% endblock %}

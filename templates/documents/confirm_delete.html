@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Belgeyi sil — ErişSes{% endblock %}
+
+{% block content %}
+<div class="sheet sheet-narrow">
+  <h1>Belgeyi sil</h1>
+  <p><strong>{{ document.title }}</strong> kalıcı olarak silinecek. Bu işlem geri alınamaz.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button type="submit" class="btn btn-danger">Evet, sil</button>
+      <a class="btn btn-secondary" href="{% url 'document_list' %}">Vazgeç</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

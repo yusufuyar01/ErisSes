@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ErişSes — Her belge, herkes için erişilebilir{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Her belge, herkes için erişilebilir.</h1>
+      <p class="lead">ErişSes, PDF ve görsellerdeki metni çıkarır. Metni büyük, sade bir sayfada okur ve tarayıcınızın sesiyle dinletir.</p>
+      {% if not user.is_authenticated %}
+        <div class="actions">
+          <a class="btn btn-primary" href="{% url 'register' %}">Kayıt ol</a>
+          <a class="btn btn-secondary" href="{% url 'login' %}">Giriş yap</a>
+        </div>
+      {% endif %}
+    </div>
+    <img class="hero-logo" src="{% static 'images/logo.svg' %}" alt="" width="120" height="120">
+  </section>
+
+  <section class="section-block">
+    <h2>Nasıl çalışır?</h2>
+    <ol class="steps">
+      <li>
+        <h3>Belgeyi yükleyin</h3>
+        <p>PDF, JPG veya PNG dosyanızı seçin. Dosya boyutu ve türü kontrol edilir.</p>
+      </li>
+      <li>
+        <h3>Metin çıkarılır</h3>
+        <p>Metin katmanı varsa doğrudan alınır. Taranmış sayfalar okunarak metne dönüştürülür.</p>
+      </li>
+      <li>
+        <h3>Okuyun veya dinleyin</h3>
+        <p>Paragraflar arasında gezinin, hızı seçin ve isterseniz metni düzeltin.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section-block sheet">
+    <h2>Belge yükle</h2>
+    {% if user.is_authenticated %}
+      {% include "components/upload_form.html" with form=upload_form %}
+    {% else %}
+      <form class="upload-form" action="{% url 'login' %}">
+        <p id="upload-login-note">Belge yüklemek için giriş yapın.</p>
+        <label class="dropzone" for="home-file">
+          <span data-file-name>Dosyayı seçin veya bu alana bırakın.</span>
+          <span class="help">PDF, JPG ve PNG. En fazla 10 MB.</span>
+        </label>
+        <input id="home-file" type="file" disabled>
+        <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'document_upload' %}">Yüklemek için giriş yap</a>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="section-block">
+    <h2>Temel özellikler</h2>
+    <ul class="feature-list">
+      <li>Türkçe ve İngilizce metin çıkarma</li>
+      <li>Paragraf paragraf sesli okuma</li>
+      <li>Yazı boyutu, satır aralığı ve yüksek kontrast</li>
+      <li>Klavye ile kullanılabilen sade arayüz</li>
+    </ul>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {% if user.is_authenticated %}
+    <script src="{% static 'js/upload.js' %}"></script>
+  {% endif %}
+{% endblock %}

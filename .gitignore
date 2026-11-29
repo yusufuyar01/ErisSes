@@ -1,0 +1,43 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+local_settings.py
+
+# Django
+*.sqlite3
+media/*
+!media/documents/
+media/documents/*
+!media/documents/.gitkeep
+staticfiles/
+
+# OCR language files are large binaries. Install Tesseract locally.
+tessdata/*.traineddata
+
+# Tests and tooling
+playwright-report/
+test-results/
+*.log
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
